@@ -26,14 +26,16 @@ def build_tree(values: list[int | None]) -> TreeNode | None:
     while queue and index < len(values):
         node = queue.popleft()
 
-        if index < len(values) and values[index] is not None:
-            node.left = TreeNode(values[index])
+        left_value = values[index] if index < len(values) else None
+        if left_value is not None:
+            node.left = TreeNode(left_value)
             queue.append(node.left)
 
         index += 1
 
-        if index < len(values) and values[index] is not None:
-            node.right = TreeNode(values[index])
+        right_value = values[index] if index < len(values) else None
+        if right_value is not None:
+            node.right = TreeNode(right_value)
             queue.append(node.right)
 
         index += 1
