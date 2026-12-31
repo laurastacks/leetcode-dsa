@@ -25,4 +25,5 @@ Thumbs.db
 Desktop.ini
 
 # GitHub
-.github/
+.github/*
+!.github/copilot-instructions.md
